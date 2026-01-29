@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tab ⇄ Matchbox [PUNK]</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Permanent+Marker&family=Rubik+Glitch&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-color: #050505;
+        --paper-color: #f0f0f0;
+        --ink-color: #0a0a0a;
+        --highlight: #ff00cc; /* Neon Punk Pink */
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        background-image: url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+        font-family: "Courier Prime", monospace;
+        color: var(--ink-color);
+        overflow-x: hidden;
+        width: 100%;
+        padding-bottom: 50px;
+      }
+
+      .zine-container {
+        width: 94%;
+        max-width: 600px;
+        margin: 20px auto;
+        background-color: var(--paper-color);
+        min-height: 100vh;
+        padding: 20px;
+        position: relative;
+        transform: rotate(-1deg);
+        box-shadow: 8px 8px 0px var(--highlight);
+        background-image:
+          linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+
+      /* --- HEADER --- */
+      header {
+        text-align: center;
+        margin-bottom: 30px;
+        border-bottom: 4px solid var(--ink-color);
+        padding-bottom: 20px;
+        position: relative;
+      }
+
+      .tape {
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%) rotate(3deg);
+        width: 140px;
+        height: 35px;
+        background-color: #dbdbdb;
+        opacity: 0.8;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      .logo-box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      h1 {
+        font-family: "Rubik Glitch", cursive;
+        font-size: 2.8rem;
+        text-transform: uppercase;
+        line-height: 1;
+        transform: rotate(-2deg);
+        word-break: break-word;
+      }
+
+      .swap-icon {
+        width: 40px;
+        height: 40px;
+        fill: var(--highlight);
+        filter: drop-shadow(4px 4px 0px #000);
+        transform: rotate(10deg);
+      }
+
+      .tagline {
+        font-family: "Permanent Marker", cursive;
+        color: var(--highlight);
+        font-size: 1rem;
+        transform: rotate(-3deg);
+        margin-top: 15px;
+        background: #000;
+        display: inline-block;
+        padding: 4px 10px;
+        max-width: 100%;
+      }
+
+      /* --- NAV (TAB SYSTEM) --- */
+      nav {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-bottom: 10px;
+        border-bottom: 2px dashed #ccc;
+      }
+
+      /* Button Styles */
+      .nav-btn {
+        font-family: "Permanent Marker", cursive;
+        color: var(--bg-color);
+        background: var(--highlight);
+        padding: 8px 12px;
+        font-size: 1rem;
+        border: 2px solid #000;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 3px 3px 0px #000;
+        text-transform: uppercase;
+      }
+
+      /* Rotate buttons slightly for punk feel */
+      .nav-btn:nth-child(1) {
+        transform: rotate(1deg);
+      }
+      .nav-btn:nth-child(2) {
+        transform: rotate(-2deg);
+        background: #fff;
+        color: #000;
+      }
+      .nav-btn:nth-child(3) {
+        transform: rotate(2deg);
+      }
+      .nav-btn:nth-child(4) {
+        transform: rotate(-1deg);
+      }
+
+      .nav-btn:hover {
+        transform: scale(1.05) rotate(0deg);
+      }
+
+      /* ACTIVE STATE (When clicked) */
+      .nav-btn.active {
+        background: #000 !important;
+        color: var(--highlight) !important;
+        border-color: var(--highlight);
+        transform: scale(1.1) rotate(0deg);
+        z-index: 5;
+      }
+
+      /* --- SECTIONS --- */
+      section {
+        margin-bottom: 50px;
+        /* Animation for fading in */
+        animation: fadeIn 0.5s;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* HIDDEN CLASS (For filtering) */
+      .hidden {
+        display: none;
+      }
+
+      .section-title {
+        font-family: "Rubik Glitch", display;
+        font-size: 2.2rem;
+        color: #000;
+        background: #fff;
+        display: inline-block;
+        padding: 0 8px;
+        border: 3px solid #000;
+        margin-bottom: 15px;
+        position: relative;
+        z-index: 2;
+        max-width: 100%;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -10px;
+        width: 100%;
+        height: 5px;
+        background: var(--highlight);
+        transform: rotate(-1deg);
+      }
+
+      .sub-head {
+        font-family: "Permanent Marker", cursive;
+        font-size: 1.4rem;
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--highlight);
+        text-shadow: 2px 2px 0px #000;
+        border-bottom: 2px dashed #000;
+        display: inline-block;
+      }
+
+      /* --- IMAGES --- */
+      .img-wrapper {
+        position: relative;
+        margin-bottom: 25px;
+        border: 3px solid #000;
+        padding: 5px;
+        background: #fff;
+        transform: rotate(1deg);
+        width: 100%;
+      }
+
+      .category-img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+        filter: grayscale(100%) contrast(200%) brightness(1.2);
+      }
+
+      .img-wrapper::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, #000 10%, transparent 11%);
+        background-size: 4px 4px;
+        opacity: 0.2;
+        pointer-events: none;
+      }
+
+      /* --- MENU LIST --- */
+      .menu-list {
+        list-style: none;
+        padding: 10px;
+        border-left: 4px solid #000;
+        margin-left: 5px;
+      }
+
+      .menu-item {
+        margin-bottom: 15px;
+      }
+
+      .item-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .item-name {
+        font-weight: 700;
+        font-size: 1rem;
+        text-transform: uppercase;
+        background-color: #000;
+        color: #fff;
+        padding: 2px 5px;
+        line-height: 1.3;
+      }
+
+      .item-price {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #000;
+        border-bottom: 3px solid var(--highlight);
+        white-space: nowrap;
+        margin-left: 8px;
+      }
+
+      .item-desc {
+        display: block;
+        margin-top: 3px;
+        font-size: 0.85rem;
+        color: #444;
+        font-style: italic;
+      }
+
+      .small-sticker {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: bold;
+        background: var(--highlight);
+        color: #000;
+        padding: 2px 6px;
+        margin-bottom: 15px;
+        margin-left: 5px;
+        transform: rotate(-2deg);
+        border: 1px solid #000;
+        font-family: "Permanent Marker", cursive;
+        box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+      }
+
+      footer {
+        margin-top: 60px;
+        text-align: center;
+        font-family: "Permanent Marker", cursive;
+        font-size: 1.2rem;
+        border: 3px solid #000;
+        padding: 20px;
+        background: var(--highlight);
+        color: #000;
+        transform: rotate(2deg);
+      }
+
+      @media (max-width: 480px) {
+        .zine-container {
+          width: 96%;
+          transform: rotate(0deg);
+          margin: 10px auto;
+          padding: 15px 10px;
+        }
+        h1 {
+          font-size: 2.2rem;
+        }
+        .section-title {
+          font-size: 1.8rem;
+        }
+        .img-wrapper {
+          transform: rotate(0deg);
+        }
+        nav {
+          gap: 10px;
+        }
+        .nav-btn {
+          font-size: 0.9rem;
+          padding: 6px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="zine-container">
+      <div class="tape"></div>
+
+      <header>
+        <div class="logo-box">
+          <h1>TAB</h1>
+          <svg class="swap-icon" viewBox="0 0 24 24">
+            <path
+              d="M8,10V13H14V18H8V21L2,15.5L8,10M22,8.5L16,3V6H10V11H16V14L22,8.5Z"
+            />
+          </svg>
+          <h1>M-BOX</h1>
+        </div>
+        <div class="tagline">CAFE & LOUNGE</div>
+      </header>
+
+      <!-- NAVIGATION / FILTER BUTTONS -->
+      <!-- I added 'onclick' events here -->
+      <nav>
+        <button class="nav-btn active" onclick="filterMenu('all', this)">
+          ALL
+        </button>
+        <button class="nav-btn" onclick="filterMenu('coffee', this)">
+          COFFEE/TEA
+        </button>
+        <button class="nav-btn" onclick="filterMenu('food', this)">FOOD</button>
+        <button class="nav-btn" onclick="filterMenu('alcohol', this)">
+          POISON
+        </button>
+      </nav>
+
+      <!-- 1. COFFEE & TEA -->
+      <!-- Added class 'menu-section' for JS selection -->
+      <section id="coffee" class="menu-section">
+        <h2 class="section-title">01. WAKE UP</h2>
+
+        <div class="img-wrapper">
+          <img
+            src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=800&auto=format&fit=crop"
+            alt="Coffee"
+            class="category-img"
+          />
+        </div>
+
+        <ul class="menu-list">
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Americano</span
+              ><span class="item-price">8.0K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Espresso</span
+              ><span class="item-price">8.0K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Cafe Latte</span
+              ><span class="item-price">9.5K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Mocha</span
+              ><span class="item-price">9.5K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Vanilla Latte</span
+              ><span class="item-price">9.9K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Caramella Latte</span
+              ><span class="item-price">9.9K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Cappuccino</span
+              ><span class="item-price">9.9K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Matcha</span
+              ><span class="item-price">9.9K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Hot Chocolate</span
+              ><span class="item-price">9.0K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Hazelnut Latte</span
+              ><span class="item-price">9.9K</span>
+            </div>
+          </li>
+
+          <div class="small-sticker">Iced - +1.0K</div>
+
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Ice Cream</span
+              ><span class="item-price">5.0K</span>
+            </div>
+            <span class="item-desc">Аягатай (Cup)</span>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Ice Cream</span
+              ><span class="item-price">2.5K</span>
+            </div>
+            <span class="item-desc">Торхтой (Cone)</span>
+          </li>
+
+          <h3 class="sub-head">TEA / BUBBLES</h3>
+          <p style="font-size: 0.8rem; margin-bottom: 10px">
+            Price: Аягатай (Cup) / Гүцтэй (Pot)
+          </p>
+
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Strawberry Tea</span
+              ><span class="item-price">8.0K / 14.0K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Mango Tea</span
+              ><span class="item-price">8.0K / 14.0K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Taro Tea</span
+              ><span class="item-price">8.0K / 14.0K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Orange Tea</span
+              ><span class="item-price">8.0K / 14.0K</span>
+            </div>
+          </li>
+
+          <div style="margin-top: 20px"></div>
+
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Bubble Tea</span
+              ><span class="item-price">12.0K</span>
+            </div>
+            <span class="item-desc"
+              >Kiwi / Taro / Brown Sugar / Banana / Oreo / Strawberry /
+              Mango</span
+            >
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Bubble Tea Mix</span
+              ><span class="item-price">12.0K</span>
+            </div>
+            <span class="item-desc">Banana & Kiwi</span>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Blended Bubble</span
+              ><span class="item-price">12.0K</span>
+            </div>
+            <span class="item-desc">Ice & Bubble Mixed</span>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Shake/Smoothie</span
+              ><span class="item-price">12.0K</span>
+            </div>
+            <span class="item-desc">Orange, Taro, Kiwi, Mango, Strawberry</span>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Ice Cup</span
+              ><span class="item-price">2.5K</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 2. FOOD -->
+      <section id="food" class="menu-section">
+        <h2 class="section-title">02. FUEL</h2>
+
+        <div class="img-wrapper">
+          <img
+            src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?q=80&w=800&auto=format&fit=crop"
+            alt="Food"
+            class="category-img"
+          />
+        </div>
+
+        <ul class="menu-list">
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Pizza</span
+              ><span class="item-price">35.0K</span>
+            </div>
+            <span class="item-desc">Pepperoni, BBQ Chicken</span>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Burger</span
+              ><span class="item-price">29.0K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Fries</span
+              ><span class="item-price">12.0K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Meat Collection</span
+              ><span class="item-price">59.0K</span>
+            </div>
+            <span class="item-desc">2 - 3 People</span>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Meat Collection</span
+              ><span class="item-price">99.0K</span>
+            </div>
+            <span class="item-desc">4 - 5 People</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. ALCOHOL (POISON) -->
+      <section id="alcohol" class="menu-section">
+        <h2 class="section-title">03. POISON</h2>
+
+        <div class="img-wrapper">
+          <img
+            src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=800&auto=format&fit=crop"
+            alt="Alcohol"
+            class="category-img"
+          />
+        </div>
+
+        <ul class="menu-list">
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Cass</span
+              ><span class="item-price">9.5K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Sengur</span
+              ><span class="item-price">9.0K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Terra</span
+              ><span class="item-price">9.5K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Soju</span
+              ><span class="item-price">17.0K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Chinggis</span
+              ><span class="item-price">12.0K</span>
+            </div>
+          </li>
+
+          <h3 class="sub-head">COCKTAILS</h3>
+
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Long Island</span
+              ><span class="item-price">24.9K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Apple Margarita</span
+              ><span class="item-price">24.9K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Negroni</span
+              ><span class="item-price">24.9K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Gin Tonic</span
+              ><span class="item-price">24.9K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Margarita</span
+              ><span class="item-price">24.9K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Pina Colada</span
+              ><span class="item-price">24.9K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Тавтай нойрсоорой</span
+              ><span class="item-price">24.9K</span>
+            </div>
+            <span class="item-desc">Нэрийн коктейль (Signature)</span>
+          </li>
+
+          <h3 class="sub-head">SOFT</h3>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Coca Cola</span
+              ><span class="item-price">4.0K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Fuze Tea</span
+              ><span class="item-price">4.0K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Fanta</span
+              ><span class="item-price">4.0K</span>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="item-head">
+              <span class="item-name">Water</span
+              ><span class="item-price">2.5K</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>TAB ⇄ MATCHBOX</p>
+        <p style="font-size: 0.8rem; margin-top: 10px">
+          NO COVERS / LOUD NOISES
+        </p>
+      </footer>
+    </div>
+
+    <!-- JAVASCRIPT FOR FILTERING -->
+    <script>
+      function filterMenu(category, btn) {
+        // 1. Manage Buttons (Visuals)
+        // Remove 'active' class from all buttons
+        const buttons = document.querySelectorAll(".nav-btn");
+        buttons.forEach((b) => b.classList.remove("active"));
+
+        // Add 'active' class to the clicked button
+        if (btn) {
+          btn.classList.add("active");
+        }
+
+        // 2. Manage Sections (Visibility)
+        const sections = document.querySelectorAll(".menu-section");
+
+        if (category === "all") {
+          // If 'ALL' is clicked, show everything
+          sections.forEach((sec) => sec.classList.remove("hidden"));
+        } else {
+          // Hide everything first
+          sections.forEach((sec) => sec.classList.add("hidden"));
+
+          // Show only the matching ID
+          const target = document.getElementById(category);
+          if (target) {
+            target.classList.remove("hidden");
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
